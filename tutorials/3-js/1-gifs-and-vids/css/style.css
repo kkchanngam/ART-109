@@ -1,0 +1,18 @@
+.squid-ink-cookie {
+    position: absolute;
+    top: 10px;
+    left: 30px;
+}
+
+.heartbeat {
+    margin: 50px auto;
+    margin-right: 80px;
+    max-width: 400px;
+    font-size: 30px;
+}
+
+.miku-bear {
+    position: absolute;
+    top: 400px;
+    right: 20px;
+}
