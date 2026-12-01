@@ -4,13 +4,13 @@ let colors = []
 let bg = document.querySelector('body'); 
 
 async function setup() {
-    musicnote[0] = await loadSound('/sound/freesound_community-do-80236.mp3');
-    musicnote[1] = await loadSound('/sound/freesound_community-re-78500.mp3');
-    musicnote[2] = await loadSound('/sound/freesound_community-mi-80239.mp3');
-    musicnote[3] = await loadSound('/sound/freesound_community-fa-78409.mp3');
-    musicnote[4] = await loadSound('/sound/freesound_community-sol-101774.mp3');
-    musicnote[5] = await loadSound('/sound/freesound_community-la-80237.mp3');
-    musicnote[6] = await loadSound('/sound/freesound_community-si-80238.mp3');
+    musicnote[0] = await loadSound('sound/freesound_community-do-80236.mp3');
+    musicnote[1] = await loadSound('sound/freesound_community-re-78500.mp3');
+    musicnote[2] = await loadSound('sound/freesound_community-mi-80239.mp3');
+    musicnote[3] = await loadSound('sound/freesound_community-fa-78409.mp3');
+    musicnote[4] = await loadSound('sound/freesound_community-sol-101774.mp3');
+    musicnote[5] = await loadSound('sound/freesound_community-la-80237.mp3');
+    musicnote[6] = await loadSound('sound/freesound_community-si-80238.mp3');
 }
 
 function mousePressed() {
