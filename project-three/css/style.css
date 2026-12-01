@@ -1,0 +1,162 @@
+:root {
+    --bg: rgb(231, 255, 252);
+    --text1: rgb(188, 39, 151);
+    --text2: rgb(156, 44, 183);
+}
+
+body {
+    background-color: var(--bg);
+}
+
+h1 {
+    font-family: "Bonbon", cursive;
+    color: var(--text1);
+    font-size: 5rem;
+}
+
+h2 {
+    color: var(--text2);
+    font-size: 1.5rem;
+}
+
+a:link {
+    text-decoration: none;
+}
+
+.banner {
+    display: grid;
+    padding: 2rem;
+    margin: 1rem auto;
+    margin-top: 10rem;
+    justify-content: center;
+}
+
+#radio {
+    margin: 0.5rem auto;
+}
+
+.flex-grid {
+    display: flex;
+    /* padding: 2rem; */
+    margin: 1rem auto;
+    gap: 3rem;
+    justify-content: center;
+    align-items: baseline;
+}
+
+
+.flower-ascii {
+    font-family: monospace;
+    /* z-index: -10; */
+    /* white-space: pre; */
+    display: inline-flex;
+    user-select: none;     
+    pointer-events: none;  
+    color: hotpink;
+}
+
+#left-top {
+    position: absolute;
+    left: 1rem;
+}
+
+#mid-top {
+    position: absolute;
+    rotate: 90deg;
+    top: -10rem;
+    left: 40rem;
+}
+
+#right-top {
+    position: absolute;
+    right: 0.05rem;
+}
+
+#left-bom {
+    position: absolute;
+    bottom: -55rem;
+}
+
+#right-bom {
+    position: absolute;
+    right: 0.05rem;
+}
+
+#mid-bom {
+    position: absolute;
+    rotate: 90deg;
+    bottom: -62rem;
+    left: 65rem;
+}
+
+#ki {
+    position: absolute;
+    left: -3rem;
+    bottom: -10rem;
+    color: none;
+}
+
+#mi {
+    position: absolute;
+    right: 1rem;
+    bottom: 0.5rem;
+}
+
+#si {
+    position: absolute;
+    right: 12rem;
+    bottom: 12rem;
+}
+
+#yi {
+    position: absolute;
+    bottom: -57rem;
+    left: 25rem;
+    rotate: 120deg;
+}
+
+#ri {
+    position: absolute;
+    right: 35rem;
+    bottom: -50rem;
+    rotate: 350deg;
+}
+
+#ai {
+    position: absolute;
+    left: 10rem;
+    bottom: -23rem;
+}
+
+#wi {
+    position: absolute;
+    right: 30rem;
+    bottom: 0.5rem;
+}
+
+#bi {
+    position: absolute;
+    left: 7.5rem;
+    top: 7.5rem;
+}
+
+#gi {
+    position: absolute;
+    left: 22rem;
+    top: 12rem;
+    rotate: 15deg;
+}
+
+#ti {
+    position: absolute;
+    left: 5rem;
+    bottom: 0rem;
+    rotate: 10deg;
+}
+
+#flower-gif {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    max-width: 5%;
+}
