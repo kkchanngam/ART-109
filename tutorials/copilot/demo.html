@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2364b5">
+  <title>Jamie Rivera | my little corner</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --blue: #2867b2;
+      --deep-blue: #174783;
+      --link: #205da5;
+      --ink: #26364a;
+      --muted: #738398;
+      --line: #d7e1ed;
+      --panel: #fff;
+      --page: #e8f0f8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font: 14px/1.5 Arial, Helvetica, sans-serif;
+    }
+
+    a { color: var(--link); }
+    button, input, textarea { font: inherit; }
+
+    .topbar {
+      background: linear-gradient(110deg, #317bc9, #195294);
+      color: #fff;
+      box-shadow: 0 2px 8px #183e6940;
+    }
+
+    .topbar-inner {
+      width: min(100% - 32px, 1040px);
+      min-height: 66px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .wordmark {
+      color: white;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .wordmark span { color: #bde8ff; }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 19px;
+      flex: 1;
+    }
+
+    .nav a {
+      color: #eef7ff;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .nav a:hover, .nav a:focus-visible { text-decoration: underline; }
+
+    .search {
+      display: flex;
+      gap: 5px;
+      margin-left: auto;
+    }
+
+    .search input {
+      width: 170px;
+      padding: 8px 10px;
+      border: 1px solid #ffffff70;
+      border-radius: 4px;
+      background: #ffffffed;
+      color: var(--ink);
+    }
+
+    .search button, .button {
+      border: 1px solid #ffffff70;
+      border-radius: 4px;
+      background: #f4f9ff;
+      color: var(--deep-blue);
+      padding: 7px 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .page {
+      width: min(100% - 32px, 1000px);
+      margin: 24px auto 44px;
+    }
+
+    .welcome {
+      margin: 0 0 14px;
+      color: #60758e;
+      font-size: 12px;
+    }
+
+    .profile-banner {
+      min-height: 192px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #c6d6e7;
+      border-radius: 7px 7px 0 0;
+      background: #8ed3ec url("green-hill.svg") center 48% / cover no-repeat;
+    }
+
+    .banner-label {
+      position: absolute;
+      right: 17px;
+      bottom: 14px;
+      padding: 7px 12px;
+      border-radius: 5px;
+      background: #ffffffdd;
+      color: #34516d;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px #1c36532b;
+    }
+
+    .profile-strip {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 18px;
+      border: 1px solid var(--line);
+      border-top: 0;
+      background: #f8fbff;
+    }
+
+    .avatar {
+      width: 78px;
+      height: 78px;
+      flex: 0 0 78px;
+      display: grid;
+      place-items: center;
+      margin-top: -35px;
+      overflow: hidden;
+      border: 4px solid white;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 1px 5px #172f4a35;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-title { min-width: 0; }
+    .profile-title h1 { margin: 0; font-size: 22px; line-height: 1.2; }
+    .profile-title p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+
+    .profile-actions {
+      display: flex;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .button {
+      border-color: #b7cde4;
+      background: linear-gradient(#fff, #e8f1fb);
+      text-decoration: none;
+    }
+
+    .button.primary {
+      border-color: #1c5799;
+      background: linear-gradient(#3983d0, #2465ad);
+      color: white;
+    }
+
+    .button:hover { filter: brightness(.97); }
+
+    .columns {
+      display: grid;
+      grid-template-columns: minmax(245px, 0.88fr) minmax(0, 1.65fr);
+      align-items: start;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .column { display: grid; gap: 14px; }
+
+    .panel {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--panel);
+      box-shadow: 0 1px 2px #1b42620b;
+    }
+
+    .panel-heading {
+      margin: 0;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(#f7faff, #eaf2fa);
+      color: #345674;
+      font-size: 14px;
+    }
+
+    .panel-body { padding: 12px; }
+    .intro { margin: 0; }
+    .info-list { margin: 10px 0 0; }
+    .info-list div { display: grid; grid-template-columns: 76px 1fr; gap: 7px; padding: 4px 0; border-top: 1px dotted #dce5ef; }
+    .info-list dt { color: var(--muted); }
+    .info-list dd { margin: 0; font-weight: 700; }
+
+    .mood {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .mood-emoji { font-size: 25px; }
+    .mood small { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+    .status-line { margin: 11px 0 0; padding-top: 9px; border-top: 1px dotted var(--line); color: #657990; font-size: 12px; }
+
+    .friends-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 11px 8px;
+      text-align: center;
+    }
+
+    .friend { min-width: 0; color: var(--link); font-size: 11px; font-weight: 700; text-decoration: none; }
+    .friend-face {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 4px;
+      border: 2px solid #d6e3f0;
+      border-radius: 6px;
+      background: var(--friend-color, #e7c7b7);
+      color: #fff;
+      font-size: 18px;
+      text-shadow: 0 1px 2px #0005;
+    }
+
+    .friend:hover .friend-face { outline: 2px solid #8ab8e5; }
+    .view-all { display: block; margin-top: 12px; text-align: right; font-size: 12px; }
+
+    .music-card { display: flex; align-items: center; gap: 12px; }
+    .album-art {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 54px;
+      border: 1px solid #e0d4c3;
+      border-radius: 4px;
+      background: linear-gradient(145deg, #f8dc91, #e9a978 55%, #9f647a);
+      font-size: 25px;
+    }
+    .song-title { margin: 0; font-weight: 700; }
+    .song-artist { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+    .player { width: 100%; margin-top: 10px; accent-color: var(--blue); }
+    .player-note { margin: 2px 0 0; color: var(--muted); font-size: 11px; }
+
+    .update-composer { display: flex; gap: 10px; align-items: flex-start; }
+    .mini-avatar {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 5px;
+      background: #fff url("Untitled.png") center 36% / cover no-repeat;
+      color: transparent;
+      text-shadow: none;
+    }
+    .update-composer textarea, .comment-form textarea {
+      width: 100%;
+      min-height: 58px;
+      resize: vertical;
+      padding: 8px 10px;
+      border: 1px solid #cbd9e8;
+      border-radius: 4px;
+      background: #fbfdff;
+      color: var(--ink);
+    }
+    .composer-fields { flex: 1; }
+    .composer-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 7px; }
+    .hint { color: var(--muted); font-size: 11px; }
+    .updates-list { border-top: 1px solid #e5ecf4; margin-top: 13px; }
+    .update { display: flex; gap: 10px; padding: 12px 0; border-bottom: 1px solid #e5ecf4; }
+    .update:last-child { padding-bottom: 0; border-bottom: 0; }
+    .update p { margin: 0; }
+    .update-meta { margin-top: 5px !important; color: var(--muted); font-size: 11px; }
+
+    .comment { padding: 11px 0; border-bottom: 1px solid #e5ecf4; }
+    .comment:last-of-type { border-bottom: 0; }
+    .comment strong { color: var(--link); }
+    .comment time { float: right; color: var(--muted); font-size: 11px; }
+    .comment p { margin: 5px 0 0; }
+    .comment-form { display: grid; gap: 8px; margin-top: 10px; }
+    .comment-form .button { justify-self: end; }
+
+    .empty-state { padding: 12px 0; color: var(--muted); font-size: 13px; }
+    .footer { margin-top: 18px; color: #8595a8; font-size: 11px; text-align: center; }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 3;
+      max-width: min(340px, calc(100vw - 40px));
+      padding: 11px 15px;
+      border: 1px solid #9db9d6;
+      border-radius: 5px;
+      background: #fff;
+      color: #284868;
+      box-shadow: 0 5px 20px #1636532b;
+    }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 700px) {
+      .topbar-inner { flex-wrap: wrap; gap: 10px 18px; padding: 12px 0; }
+      .nav { order: 3; flex-basis: 100%; gap: 17px; overflow-x: auto; }
+      .search input { width: min(35vw, 170px); }
+      .page { width: min(100% - 20px, 520px); margin-top: 15px; }
+      .profile-banner { min-height: 145px; }
+      .profile-strip { flex-wrap: wrap; gap: 10px; padding: 10px; }
+      .avatar { width: 64px; height: 64px; flex-basis: 64px; margin-top: -27px; }
+      .profile-title h1 { font-size: 19px; }
+      .profile-actions { flex-basis: 100%; margin-left: 74px; }
+      .columns { grid-template-columns: 1fr; gap: 14px; }
+    }
+
+    @media (max-width: 390px) {
+      .search input { width: 118px; }
+      .nav { gap: 14px; }
+      .nav a { font-size: 12px; }
+      .banner-label { right: 8px; bottom: 8px; font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="wordmark" href="#home" aria-label="myspace home">my<span>space</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#profile">Browse</a>
+        <a href="#friends">Friends</a>
+        <a href="#updates">Blog</a>
+        <a href="#comments">Mail</a>
+      </nav>
+      <form class="search" id="search-form" role="search">
+        <label for="search-input" hidden>Search this profile</label>
+        <input id="search-input" type="search" placeholder="Search this profile">
+        <button type="submit">Search</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="page" id="home">
+    <p class="welcome">Welcome to Jamie's space! &nbsp;·&nbsp; <a href="#profile">Edit your profile</a></p>
+
+    <section id="profile" aria-labelledby="profile-name">
+      <div class="profile-banner">
+        <span class="banner-label">✿ somewhere under the same sky ✿</span>
+      </div>
+      <div class="profile-strip">
+        <div class="avatar"><img src="Untitled.png" alt="Jamie Rivera's profile picture"></div>
+        <div class="profile-title">
+          <h1 id="profile-name">Jamie Rivera</h1>
+          <p>just here collecting songs, sunsets &amp; good people ✨</p>
+        </div>
+        <div class="profile-actions">
+          <button class="button primary" id="friend-button" type="button">＋ Add Friend</button>
+          <a class="button" href="#comments">✉ Send a Message</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="columns">
+      <aside class="column" aria-label="Profile details">
+        <section class="panel">
+          <h2 class="panel-heading">Jamie's blurbs</h2>
+          <div class="panel-body">
+            <p class="intro">Hey, I'm Jamie! I take too many pictures of the sky, make extremely specific playlists, and will absolutely ask to pet your dog.</p>
+            <dl class="info-list">
+              <div><dt>Currently</dt><dd>making a playlist</dd></div>
+              <div><dt>From</dt><dd>Portland, OR</dd></div>
+              <div><dt>Member since</dt><dd>the good old days</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-heading">Mood: daydreaming</h2>
+          <div class="panel-body">
+            <p class="mood"><span class="mood-emoji" aria-hidden="true">☀️</span><span>Sunny with a chance of snacks<small>listening to the same song again</small></span></p>
+            <p class="status-line">Last login: just now, obviously</p>
+          </div>
+        </section>
+
+        <section class="panel" id="friends">
+          <h2 class="panel-heading">Jamie's friends <span style="font-weight:400">(8)</span></h2>
+          <div class="panel-body">
+            <div class="friends-grid">
+              <a class="friend" href="#comments"><span class="friend-face" style="--friend-color:#e6a184">A</span>Alex</a>
+              <a class="friend" href="#comments"><span class="friend-face" style="--friend-color:#86a8b5">M</span>Micah</a>
+              <a class="friend" href="#comments"><span class="friend-face" style="--friend-color:#c995bd">R</span>Riley</a>
+              <a class="friend" href="#comments"><span class="friend-face" style="--friend-color:#91ad78">S</span>Sam</a>
+              <a class="friend" href="#comments"><span class="friend-face" style="--friend-color:#d4a44b">T</span>Taylor</a>
+              <a class="friend" href="#comments"><span class="friend-face" style="--friend-color:#8b9bca">J</span>Jordan</a>
+              <a class="friend" href="#comments"><span class="friend-face" style="--friend-color:#d78272">C</span>Casey</a>
+              <a class="friend" href="#comments"><span class="friend-face" style="--friend-color:#69a99b">D</span>Drew</a>
+            </div>
+            <a class="view-all" href="#friends">View all friends →</a>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-heading">Jamie's current jam</h2>
+          <div class="panel-body">
+            <div class="music-card">
+              <div class="album-art" aria-hidden="true">♫</div>
+              <div><p class="song-title">Dreams</p><p class="song-artist">Fleetwood Mac</p></div>
+            </div>
+            <input class="player" aria-label="Music player progress" type="range" min="0" max="100" value="34">
+            <p class="player-note">♪ profile soundtrack vibes (preview player)</p>
+          </div>
+        </section>
+      </aside>
+
+      <div class="column">
+        <section class="panel" id="updates">
+          <h2 class="panel-heading">Jamie's latest updates</h2>
+          <div class="panel-body">
+            <form id="update-form">
+              <div class="update-composer">
+                <div class="mini-avatar" aria-hidden="true">J</div>
+                <div class="composer-fields">
+                  <label for="update-input" hidden>Share an update</label>
+                  <textarea id="update-input" maxlength="240" placeholder="What are you up to?"></textarea>
+                  <div class="composer-footer"><span class="hint">Share a little something with your friends</span><button class="button primary" type="submit">Post update</button></div>
+                </div>
+              </div>
+            </form>
+            <div class="updates-list" id="updates-list" aria-live="polite">
+              <article class="update searchable">
+                <div class="mini-avatar" aria-hidden="true">J</div>
+                <div><p>Found a little bookstore with a resident cat and now I live there in spirit. 📚🐈</p><p class="update-meta">Today at 2:14 PM · <a href="#comments">2 comments</a></p></div>
+              </article>
+              <article class="update searchable">
+                <div class="mini-avatar" aria-hidden="true">J</div>
+                <div><p>Reminder: take the long way home if the sunset is doing its thing 🌅</p><p class="update-meta">Yesterday · <a href="#comments">6 comments</a></p></div>
+              </article>
+              <article class="update searchable">
+                <div class="mini-avatar" aria-hidden="true">J</div>
+                <div><p>Current personality trait: sending people songs and saying “this made me think of you”</p><p class="update-meta">Monday · <a href="#comments">3 comments</a></p></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="comments">
+          <h2 class="panel-heading">Jamie's comment box</h2>
+          <div class="panel-body">
+            <div id="comments-list" aria-live="polite">
+              <article class="comment searchable"><strong>Alex</strong><time>Today</time><p>your playlist is now the soundtrack to my entire week 💙</p></article>
+              <article class="comment searchable"><strong>Micah</strong><time>Yesterday</time><p>bookstore cat tax when??</p></article>
+            </div>
+            <form class="comment-form" id="comment-form">
+              <label for="comment-input" hidden>Leave Jamie a comment</label>
+              <textarea id="comment-input" maxlength="300" required placeholder="Leave Jamie a comment..."></textarea>
+              <button class="button primary" type="submit">Leave a comment</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="footer">A little corner of the internet, made with ✿ &nbsp;·&nbsp; Be kind, rewind, and sign the guestbook.</footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    const toast = document.querySelector("#toast");
+    let toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.hidden = false;
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => { toast.hidden = true; }, 2600);
+    }
+
+    document.querySelector("#friend-button").addEventListener("click", (event) => {
+      const button = event.currentTarget;
+      const added = button.dataset.added !== "true";
+      button.dataset.added = String(added);
+      button.textContent = added ? "✓ Friend request sent" : "＋ Add Friend";
+      showToast(added ? "Friend request sent to Jamie!" : "Friend request canceled.");
+    });
+
+    document.querySelector("#update-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const input = document.querySelector("#update-input");
+      const text = input.value.trim();
+      if (!text) {
+        input.focus();
+        return;
+      }
+
+      const article = document.createElement("article");
+      article.className = "update searchable";
+      const avatar = document.createElement("div");
+      avatar.className = "mini-avatar";
+      avatar.setAttribute("aria-hidden", "true");
+      avatar.textContent = "J";
+      const content = document.createElement("div");
+      const message = document.createElement("p");
+      message.textContent = text;
+      const meta = document.createElement("p");
+      meta.className = "update-meta";
+      meta.textContent = "Just now";
+      content.append(message, meta);
+      article.append(avatar, content);
+      document.querySelector("#updates-list").prepend(article);
+      input.value = "";
+      showToast("Your update is live!");
+    });
+
+    document.querySelector("#comment-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const input = document.querySelector("#comment-input");
+      const text = input.value.trim();
+      if (!text) {
+        input.focus();
+        return;
+      }
+
+      const article = document.createElement("article");
+      article.className = "comment searchable";
+      const name = document.createElement("strong");
+      name.textContent = "You";
+      const time = document.createElement("time");
+      time.textContent = "Just now";
+      const message = document.createElement("p");
+      message.textContent = text;
+      article.append(name, time, message);
+      document.querySelector("#comments-list").prepend(article);
+      input.value = "";
+      showToast("Comment posted!");
+    });
+
+    document.querySelector("#search-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const query = document.querySelector("#search-input").value.trim().toLocaleLowerCase();
+      const items = [...document.querySelectorAll(".searchable")];
+      let matches = 0;
+      items.forEach((item) => {
+        const visible = !query || item.textContent.toLocaleLowerCase().includes(query);
+        item.hidden = !visible;
+        if (visible) matches += 1;
+      });
+      showToast(query ? `${matches} matching ${matches === 1 ? "post" : "posts"} found.` : "Showing all updates and comments.");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title description">
+  <title id="title">Green hill beneath a blue sky</title>
+  <desc id="description">A bright sun and soft clouds above layered green rolling hills.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#55b9f5"/>
+      <stop offset="1" stop-color="#c5efff"/>
+    </linearGradient>
+    <linearGradient id="frontHill" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#77cb63"/>
+      <stop offset="1" stop-color="#31934c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#sky)"/>
+
+  <circle cx="940" cy="155" r="72" fill="#fff3a6" opacity=".35"/>
+  <circle cx="940" cy="155" r="53" fill="#fff4b8"/>
+
+  <g fill="#fff" opacity=".72">
+    <ellipse cx="227" cy="175" rx="76" ry="25"/>
+    <circle cx="190" cy="160" r="32"/>
+    <circle cx="229" cy="145" r="43"/>
+    <circle cx="267" cy="164" r="31"/>
+    <ellipse cx="644" cy="245" rx="60" ry="20"/>
+    <circle cx="615" cy="233" r="25"/>
+    <circle cx="646" cy="221" r="32"/>
+    <circle cx="676" cy="236" r="23"/>
+  </g>
+
+  <path d="M0 548 C150 455 279 483 414 548 C548 613 668 514 797 481 C949 442 1060 489 1200 554 L1200 800 L0 800 Z"
+        fill="#91d77d"/>
+  <path d="M0 622 C157 560 299 558 438 615 C578 673 704 637 826 579 C955 518 1074 553 1200 616 L1200 800 L0 800 Z"
+        fill="#59b85d"/>
+  <path d="M0 682 C146 618 292 620 426 680 C574 747 715 714 851 657 C1000 594 1095 628 1200 672 L1200 800 L0 800 Z"
+        fill="url(#frontHill)"/>
+
+  <g fill="#d2f29b" opacity=".78">
+    <path d="M160 692c15-38 28-53 40-48 12 4 11 25 4 48z"/>
+    <path d="M186 692c10-28 21-40 31-37 10 4 10 20 5 37z"/>
+    <path d="M1014 658c15-38 28-53 40-48 12 4 11 25 4 48z"/>
+    <path d="M1040 658c10-28 21-40 31-37 10 4 10 20 5 37z"/>
+  </g>
+</svg>
